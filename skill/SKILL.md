@@ -31,17 +31,12 @@ AIS 中的操作会真实生效，且用户也会通过UI使用。可能因为�
 
 ## 配置执行环境
 
-优先使用环境变量：
+收到用户提供的服务地址和 API Token 后，使用当前 Agent 平台自己的私有配置或凭据存储机制，按用户和 AIS 实例保存这组连接信息，供后续会话复用。用户更新连接信息时，同步更新对应记录。密钥只保存在私有凭据存储中，避免写入技能文档、对话回复或执行日志。
+
+每次启动 `scripts/kb_execute.py`（包括上传和下载）时，从当前连接取出这两个值，通过执行工具的子进程环境传入 `KB_EXECUTE_URL`（服务地址）和 `KB_TOKEN`（API Token）。例如，在子进程环境中设置好这两个变量后，运行：
 
 ```bash
-export KB_EXECUTE_URL="https://bot.torchv.com"
-export KB_TOKEN="xxxxxx"
-```
-
-也可以在调用时显式传参如下：
-
-```bash
-./scripts/kb_execute.py --url "https://bot.torchv.com" --token "xxxxxx" "kb cat --code 2031630406710923264"
+python3 ./scripts/kb_execute.py "kb ls"
 ```
 
 如果命令较长、包含多行正文，优先把完整命令写入本地 UTF-8 文本文件，再用 `--command-file` 发送：
@@ -99,8 +94,7 @@ token: <KB_TOKEN>
 
 ## 执行前检查
 
-- 先确认 `KB_EXECUTE_URL` 和 `KB_TOKEN` 已提供，或本次调用显式传入 `--url` 和 `--token`。
-- 如果缺少执行地址或 token，立即停止并向用户索取，不要继续猜测或尝试 KB 命令。
+- 先检查本次脚本进程能否取得两个环境变量。缺少时，从当前用户和实例已保存的连接中加载；仅在没有可用配置时向用户询问缺少的值。
 - 多行命令、复杂 HTML 优先走 `--command-file`，避免 shell 转义破坏命令正文。
 
 ## 默认工作流
