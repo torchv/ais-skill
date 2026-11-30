@@ -79,6 +79,14 @@ token: <KB_TOKEN>
 ./scripts/kb_execute.py "kb render 2031630406710923264"
 ```
 
+遇到需要理解业务对象、关系或规则的问题，优先用题目中的业务术语检索本体。例如，题目问“谁可以调整交易限额”时，先执行：
+
+```bash
+./scripts/kb_execute.py 'kb search --ontology "交易限额"'
+```
+
+根据命中的关系和规则决定下一步；需要核对规则原文时，用命中文档的 code 执行 `kb cat --code <doc_code>`。
+
 脚本会向执行服务发起 POST 请求并输出响应；如果服务返回 JSON，脚本会格式化打印。命令失败后，不要假设 KB 状态已经变化，先重新读取确认。
 
 上传和直接下载使用脚本内置参数。Atomix 中生成临时下载链接可执行 `kb download_link --code <DOC_CODE> --extract-is false`。省略该命令的 `--extract-is` 时返回提取内容链接。对 `kb write` 创建的在线页面优先使用默认值；请求原文件可能返回业务错误。

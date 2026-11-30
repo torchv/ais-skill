@@ -67,6 +67,16 @@ kb tree team-workspace/docs/project-a/ --depth 2
 kb search --query "发布流程" --repo-code TEAM_DOCS --path process/ --mode hybrid --topk 10  
 ```  
   
+#### 检索业务本体
+
+`kb search --ontology "业务术语"` 在当前 Agent 可访问、名称为 `AIS-Ontology` 的知识库中搜索，库名匹配忽略大小写。无需指定 `--repo-code`。例如：
+
+```text
+kb search --ontology "交易限额"
+```
+
+关键词可替换为题目中的业务对象、指标或规则名称。需要核对命中内容时，用 `kb cat --code <doc_code>` 读取原文。如果没有可访问的同名库，服务会返回空结果；也可以用普通 `kb search` 继续查找业务文档。
+
 ### `kb cat`  
   
 用于读取你准备摘要、引用或修改的具体文档。  
