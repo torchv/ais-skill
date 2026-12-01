@@ -15,6 +15,21 @@ import urllib.request
 
 
 EXECUTE_PATH = "/kb/atomix/execute"
+ATOMIX_SCOPE_ENV = "KB_ATOMIX_SCOPE_ID"
+ATOMIX_SCOPE_HEADER = "X-Atomix-Scope-Id"
+
+
+def apply_atomix_scope_header(
+    headers: dict[str, str],
+    environ: dict[str, str] | os._Environ[str] | None = None,
+) -> dict[str, str]:
+    env = os.environ if environ is None else environ
+    scope_id = (env.get(ATOMIX_SCOPE_ENV) or "").strip()
+    if not scope_id:
+        return headers
+    if any(key.lower() == ATOMIX_SCOPE_HEADER.lower() for key in headers):
+        return headers
+    return {**headers, ATOMIX_SCOPE_HEADER: scope_id}
 
 
 def parse_header(raw_header: str) -> tuple[str, str]:
@@ -370,6 +385,8 @@ def main() -> int:
             headers[key] = value
     except ValueError as exc:
         parser.error(str(exc))
+
+    headers = apply_atomix_scope_header(headers)
 
     extract_is: bool | None = None
     if args.extract_is is not None:
