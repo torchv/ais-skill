@@ -28,11 +28,11 @@
   - `kb ls <repo_or_path>`  
 - 常用参数：  
   - `--sort name|updated|size`  
-  - `--limit N`  
+  - `--page_no P --page_size N`  
 - 示例：  
   
 ```text  
-kb ls team-workspace/docs --sort updated --limit 50  
+kb ls team-workspace/docs --sort updated --page_no 1 --page_size 50  
 ```  
   
 ### `kb tree`  
