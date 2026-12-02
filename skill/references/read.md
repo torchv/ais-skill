@@ -27,12 +27,11 @@
   - `kb ls`  
   - `kb ls <repo_or_path>`  
 - 常用参数：  
-  - `--sort name|updated|size`  
   - `--page_no P --page_size N`  
 - 示例：  
   
 ```text  
-kb ls team-workspace/docs --sort updated --page_no 1 --page_size 50  
+kb ls team-workspace/docs --page_no 1 --page_size 50  
 ```  
   
 ### `kb tree`  
@@ -41,6 +40,9 @@ kb ls team-workspace/docs --sort updated --page_no 1 --page_size 50
   
 - 常用写法：  
   - `kb tree <repo/path/> [--depth N] [--limit N]`  
+- 参数说明：  
+  - `--depth N`：最大遍历层级。  
+  - `--limit N`：每个父目录最多返回的子项数量（不是整棵树的总节点数）。  
 - 适合看层级，不适合替代全文搜索。  
 - 示例：  
   
@@ -56,7 +58,7 @@ kb tree team-workspace/docs/project-a/ --depth 2
   - `kb search --query "<text>" --repo-code <repo_code>`  
 - 常用过滤：  
   - `--path <path>`（检索层直接按目录路径子串过滤：搭配 `--repo`/`--repo-code` 时可写库内目录如 `docs/process`，未传仓库参数时需以仓库名或仓库 code 开头如 `team-workspace/docs/process`）  
-  - `--file <glob>`（检索层直接按后缀与标题下推过滤，支持 `*.pdf`、`readme.md`、`*合同*.pdf` 等 glob 模式）  
+  - `--file <pattern>`（检索层直接按后缀与标题下推过滤；仅支持 `*.pdf`、`readme.md`、`foo*.pdf`、`*foo.pdf`、`*foo*.pdf`、`foo*`、`*foo`、`*foo*`，**不支持** `?` 或中间多 `*` 如 `??9*.pdf`、`a*b*c.pdf`）  
   - `--doc-code <code>` 或 `--codes <a,b,c>`  
   - `--mode lex|sem|hybrid`（默认 `lex` 关键词检索）  
   - `--topk N`  
@@ -90,7 +92,7 @@ kb search --ontology "交易限额"
   - `-n`  
   - `--for-edit`（用于修改前确认：与 `kb edit` 一致优先取编辑态和原始 HTML，也可能返回已发布版本/Markdown，逻辑上始终为最新可编辑原文）
 - 使用要求：  
-  - 默认读取最多返回前 500 行；若返回 `truncated: true` 或 `has_more: true`，按 `next_range` 传 `--range` 续读。
+  - 默认读取最多返回前 500 行；仅当返回 `has_more: true` 且存在 `next_range` 时，再传 `--range <next_range>` 向后续读（`--tail` 可能返回 `truncated: true, has_more: false` 且无 `next_range`，此时无需向后续读）。
   - 修改前必须先用 `--for-edit` 读取，再从返回原文中选取唯一的连续文本。
 - 示例：  
   
