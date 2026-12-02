@@ -56,10 +56,10 @@ kb tree team-workspace/docs/project-a/ --depth 2
 - 常用写法：  
   - `kb search --query "<text>" --repo-code <repo_code>`  
 - 常用过滤：  
-  - `--path <prefix>`  
-  - `--file <glob>`  
+  - `--path <path>`（检索层直接按目录路径子串过滤：搭配 `--repo`/`--repo-code` 时可写库内目录如 `docs/process`，未传仓库参数时需以仓库名或仓库 code 开头如 `team-workspace/docs/process`）  
+  - `--file <glob>`（检索层直接按后缀与标题下推过滤，支持 `*.pdf`、`readme.md`、`*合同*.pdf` 等 glob 模式）  
   - `--doc-code <code>` 或 `--codes <a,b,c>`  
-  - `--mode lex|sem|hybrid`  
+  - `--mode lex|sem|hybrid`（默认 `lex` 关键词检索）  
   - `--topk N`  
 - 示例：  
   
