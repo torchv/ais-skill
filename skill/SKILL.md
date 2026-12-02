@@ -33,7 +33,7 @@ AIS 中的操作会真实生效，且用户也会通过UI使用。可能因为�
 
 收到用户提供的服务地址和 API Token 后，使用当前 Agent 平台自己的私有配置或凭据存储机制，按用户和 AIS 实例保存这组连接信息，供后续会话复用。用户更新连接信息时，同步更新对应记录。密钥只保存在私有凭据存储中，避免写入技能文档、对话回复或执行日志。
 
-每次启动 `scripts/kb_execute.py`（包括上传和下载）时，从当前连接取出这两个值，通过执行工具的子进程环境传入 `KB_EXECUTE_URL`（服务地址）和 `KB_TOKEN`（API Token）。例如，在子进程环境中设置好这两个变量后，运行：
+每次启动 `scripts/kb_execute.py`（包括上传和下载）时，从当前连接取出这两个值，通过执行工具的子进程环境传入 `KB_EXECUTE_URL`（服务地址）和 `KB_TOKEN`（API Token）。如需限定访问作用域，可额外设置 `KB_ATOMIX_SCOPE_ID` 环境变量，脚本会自动注入 `X-Atomix-Scope-Id` 请求头（显式 `--header` 参数的优先级高于环境变量）。例如，在子进程环境中设置好变量后，运行：
 
 ```bash
 python3 ./scripts/kb_execute.py "kb ls"
@@ -109,7 +109,7 @@ token: <KB_TOKEN>
 0. 先打开[references/read.md](./references/read.md)了解阅读、搜索相关能力。
 1. 先定位范围：用 `kb ls`、`kb tree` 或 `kb search`。
 2. 锁定唯一对象后，优先使用稳定 `code`。
-3. 任何修改前，先执行 `kb cat --code <doc_code> --for-edit` 读取最新可编辑原文（优先返回编辑态和原始 HTML，也可能返回已发布版本/Markdown，逻辑上始终为最新），后按需阅读修改或写入文档。
+3. 调用 `kb edit` 修改已有 PAGE 正文前，先执行 `kb cat --code <doc_code> --for-edit` 读取最新可编辑原文（优先返回编辑态和原始 HTML，也可能返回已发布版本/Markdown，逻辑上始终为最新）；附件类文件无法直接编辑，如需修改请普通读取后新建文档。
 4. 选择满足需求的最小操作，不要默认整篇重写。
 
 ## 全局规则

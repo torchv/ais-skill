@@ -136,6 +136,17 @@ class MainHeaderPropagationTest(unittest.TestCase):
         self.assertIn("/openapi/partner/sage/file/downloadLink", req.full_url)
         self.assertEqual(_header_lookup(req, "X-Atomix-Scope-Id"), "scope_link_1")
 
+    def test_command_file_preserves_crlf_newlines(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cmd_file = Path(tmpdir) / "edit.txt"
+            raw_cmd = 'kb edit --code DOC1 --old-string "<p>ONE</p>\r\n<p>TWO</p>" --new-string "<p>OK</p>"'
+            cmd_file.write_bytes(raw_cmd.encode("utf-8"))
+            resp = _FakeResponse(json.dumps({"data": {"success": True}}).encode("utf-8"))
+            rc, req = self._run_main(["--command-file", str(cmd_file)], env={}, response=resp)
+            self.assertEqual(rc, 0)
+            payload = json.loads((req.data or b"{}").decode("utf-8"))
+            self.assertEqual(payload.get("command"), raw_cmd)
+
 
 if __name__ == "__main__":
     unittest.main()

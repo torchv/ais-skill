@@ -46,7 +46,7 @@ Agent → kb_execute.py → HTTP → AIS 执行服务 → 返回结果
     └── kb_execute.py       # 命令转发核心
 ```
 * 📘 `SKILL.md`：定义术语、执行约束、默认工作流（**Agent 必读**）
-* 🔍 `references/read.md`：读取 / 搜索 / 渲染链接
+* 🔍 `references/read.md`：读取 / 搜索 / 定位
 * ✏️ `references/write.md`：创建 / 复制 / 移动 / 删除 / 发布
 * 🧬 `references/update.md`：精确文本替换
 * 📦 `references/file-transfer.md`：上传 / 下载 / 下载链接

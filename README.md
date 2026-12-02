@@ -48,7 +48,7 @@ The local environment acts only as a **forwarding layer** — all actual executi
   Defines terminology, execution constraints, and default workflows (**must-read for agents**)  
   
 * 🔍 `references/read.md`  
-  Read, search, and link rendering capabilities  
+  Read, search, and directory listing capabilities  
   
 * ✏️ `references/write.md`  
   Create, copy, move, delete, and publish operations  

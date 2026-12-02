@@ -66,7 +66,7 @@ def parse_json_body(body: bytes) -> object | None:
 
 
 def read_command_file(path: str) -> str:
-    with open(path, "r", encoding="utf-8") as handle:
+    with open(path, "r", encoding="utf-8", newline="") as handle:
         return handle.read()
 
 
