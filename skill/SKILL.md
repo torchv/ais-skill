@@ -1,6 +1,6 @@
 ---
 name: kb-skill
-description: 通过 TorchV AIS 知识库远端与用户协作使用这个技能，可进行的操作包括阅读结构、搜索和读取文档、创建文档或目录、修改文档、发布或返回可跳转的文档链接时。需要利用脚本将 `kb ...` 命令发送到远端 AIS 执行。
+description: 通过 TorchV AIS 知识库远端与用户协作使用这个技能，可进行的操作包括阅读结构、搜索和读取文档、创建文档或目录、修改文档、发布或获取文件下载链接。需要利用脚本将 `kb ...` 命令发送到远端 AIS 执行。
 ---
 
 # KB Skill
@@ -76,7 +76,6 @@ token: <KB_TOKEN>
 ./scripts/kb_execute.py "kb ls"
 ./scripts/kb_execute.py "kb search --query \"发布流程\" --repo-code TEAM_DOCS --mode hybrid --topk 10"
 ./scripts/kb_execute.py "kb cat --code 2031630406710923264"
-./scripts/kb_execute.py "kb render 2031630406710923264"
 ```
 
 遇到需要理解业务对象、关系或规则的问题，优先用题目中的业务术语检索本体。例如，题目问“谁可以调整交易限额”时，先执行：
@@ -112,7 +111,6 @@ token: <KB_TOKEN>
 2. 锁定唯一对象后，优先使用稳定 `code`。
 3. 任何修改前，先执行 `kb cat --code <doc_code> --for-edit` 读取最新可编辑原文（优先返回编辑态和原始 HTML，也可能返回已发布版本/Markdown，逻辑上始终为最新），后按需阅读修改或写入文档。
 4. 选择满足需求的最小操作，不要默认整篇重写。
-5. 如果最终答复需要 KB 链接，最后再执行 `kb render`。
 
 ## 全局规则
 
