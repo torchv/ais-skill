@@ -89,9 +89,10 @@ kb search --ontology "交易限额"
   - `--head N`  
   - `--tail N`  
   - `-n`  
+  - `--for-edit`（用于修改前确认：与 `kb edit` 一致优先取编辑态和原始 HTML，也可能返回已发布版本/Markdown，逻辑上始终为最新可编辑原文）
 - 使用要求：  
-  - 修改前必须先读。  
-  - 后续替换使用正文中唯一的连续文本。
+  - 默认读取最多返回前 500 行；若返回 `truncated: true` 或 `has_more: true`，按 `next_range` 传 `--range` 续读。
+  - 修改前必须先用 `--for-edit` 读取，再从返回原文中选取唯一的连续文本。
 - 示例：  
   
 ```text  

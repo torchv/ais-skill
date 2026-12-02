@@ -110,7 +110,7 @@ token: <KB_TOKEN>
 0. 先打开[references/read.md](./references/read.md)了解阅读、搜索相关能力。
 1. 先定位范围：用 `kb ls`、`kb tree` 或 `kb search`。
 2. 锁定唯一对象后，优先使用稳定 `code`。
-3. 任何修改前，先执行 `kb cat` 读取当前内容，后按需阅读修改或写入文档。
+3. 任何修改前，先执行 `kb cat --code <doc_code> --for-edit` 读取最新可编辑原文（优先返回编辑态和原始 HTML，也可能返回已发布版本/Markdown，逻辑上始终为最新），后按需阅读修改或写入文档。
 4. 选择满足需求的最小操作，不要默认整篇重写。
 5. 如果最终答复需要 KB 链接，最后再执行 `kb render`。
 

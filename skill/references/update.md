@@ -1,6 +1,6 @@
 # 修改已有文档
 
-先用 `kb cat --code <DOC_CODE>` 读取当前内容，从返回的正文中选取唯一的连续文本。用 `--code` 或 `--name <repo/path>` 指定一个目标。
+先用 `kb cat --code <DOC_CODE> --for-edit` 读取最新可编辑原文（用于修改前确认：优先返回编辑态和原始 HTML，也可能返回已发布版本/Markdown，但逻辑上都是最新的），从返回的正文中选取唯一的连续文本。用 `--code` 或 `--name <repo/path>` 指定一个目标。
 
 ```bash
 ./scripts/kb_execute.py "kb edit --code 2031630406710923264 --old-string '<h2>草稿</h2>' --new-string '<h2>定稿</h2>'"
