@@ -81,13 +81,19 @@ kb search --query "发布流程" --repo-code TEAM_DOCS --path process/ --mode hy
 
 #### 检索业务本体
 
-`kb search --ontology "业务术语"` 在当前 Agent 可访问、名称为 `AIS-Ontology` 的知识库中搜索，库名匹配忽略大小写。无需指定 `--repo-code`。例如：
+`kb search --ontology "业务术语"` 在当前 Agent 可访问、名称为 `AIS-Ontology` 的知识库中搜索，库名匹配忽略大小写；多个可访问同名库都会纳入。`--ontology` 的范围优先级最高，会覆盖 `--repo`、`--repo-code`、位置 scope、`--path`、`--file`、`--doc-code`、`--codes`，不会与它们求交或因这些条件相互冲突而失败。权限和应用可见范围仍然生效；查询词、mode、topk 和分页仍有效。无需指定 `--repo-code`。例如：
 
 ```text
 kb search --ontology "交易限额"
 ```
 
-关键词可替换为题目中的业务对象、指标或规则名称。需要核对命中内容时，用 `kb cat --code <doc_code>` 读取原文。如果没有可访问的同名库，服务会返回空结果；也可以用普通 `kb search` 继续查找业务文档。
+关键词可替换为题目中的业务对象、指标或规则名称。需要核对命中内容时，用 `kb cat --code <doc_code>` 读取原文。如果没有可访问的同名库，服务会返回空结果，绝不自动回退到其他库。需要查业务文档时，另行调用不带 `--ontology` 的普通 `kb search`。
+
+```text
+kb search --ontology --query "交易限额" --repo-code OTHER_REPO --path other/docs --file "*.pdf" --doc-code OTHER_DOC
+```
+
+上例中的其他范围条件全部被忽略，只搜索可访问的 `AIS-Ontology` 同名库。
 
 ### `kb cat`  
   
