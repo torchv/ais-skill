@@ -13,7 +13,7 @@
 
 ## 共享规则
 
-- `kb write` 只负责新建，不负责覆盖，且创建后会立即发布生效。
+- `kb write` 只负责新建，不负责覆盖，创建后会提交发布；正文和搜索索引可能异步就绪。`kb edit` 同样自动提交发布，不需要再调用 `publish`。
 - 通过 `kb write` 写入的正文必须是 HTML。
 - 用户要求 `.pdf`、`.xlsx`、`.docx` 等不可直接编辑格式时，先读取原内容作参考，再创建语义等价的 `.md`，正文用 HTML 表达；只有工具明确支持原格式编辑时，才直接改原文件。
 - 如果目标可能已存在，先用读取类命令确认。
@@ -32,10 +32,12 @@
   - 只在确认目标文档不存在时使用。
   - 直接写 HTML，不要先写 Markdown 再转换。
   - 表格类内容使用 HTML 表格标签。
+  - `--status` 已移除，`draft` 和显式 `publish` 值都会被拒绝；不支持只保存草稿。
+  - 父目录可自动补建，空库也可嵌套写入。以后续读取所用的返回 code、实际路径为准；应用会话策略可能重定向目标，必须保留 `msg`。
 - 示例：
 
 ```text
-kb write --name team-workspace/reports/q1-summary.md --content '<h1>Q1 Summary</h1><table><thead><tr><th>Region</th><th>Amount</th></tr></thead><tbody><tr><td>CN</td><td>120</td></tr></tbody></table>' --status publish
+kb write --name team-workspace/reports/q1-summary.md --content '<h1>Q1 Summary</h1><table><thead><tr><th>Region</th><th>Amount</th></tr></thead><tbody><tr><td>CN</td><td>120</td></tr></tbody></table>'
 ```
 
 ### `kb mkdir`
@@ -46,8 +48,8 @@ kb write --name team-workspace/reports/q1-summary.md --content '<h1>Q1 Summary</
   - `kb mkdir <repo/dir/>`
   - `kb mkdir --repo-code <code> --path <dir/>`
 - 常用参数：
-  - `--parents`
-  - `--exist-ok true|false`
+  - `-p` / `--parents true|false`：默认 true，自动补建父目录；显式 false 时父目录必须已存在，否则失败且不补建。
+  - `--exist-ok true|false`：默认 true。
 - 示例：
 
 ```text
@@ -94,6 +96,9 @@ kb cp --from team-workspace/project-a/ --to archive/project-a/ --recursive true
 - 使用要求：
   - 执行前确认源和目标。
   - 不要把 `mv` 当成“修改内容”的替代品。
+  - 不允许把目录移入自身或后代。跨库移动复用知识库的权限、密级、准入及索引迁移能力，可能因目标规则拒绝；成功不保证索引立刻可检索。
+  - 返回 `partial: true` 时并非全部完成：检查 `moved`、`movedCodes`、`skippedCount`、`retainedRootCodes`、`newPath` 与 `requestedPath`，保留 `msg`。`createdDirectories` 表示补建的目录。
+  - 失败也可能留下已建目录或已完成的变更。读取 `errorDetails` 中的实际状态并查询源/目标，再报告和决定后续操作，不要盲目重试整条移动。
 - 示例：
 
 ```text
@@ -124,7 +129,7 @@ kb rm --doc-code DOC_12345
   - `kb publish --doc-code <code>`
   - `kb publish --name <repo/path.md>`
 - 使用要求：
-  - 不要默认发布。
+  - 不要额外重复发布已经由 `write` / `edit` 提交的内容；这两个命令并非草稿操作。
   - 如果前面的写入或修改失败，先重新确认状态，再决定是否发布。
 - 示例：
 
